@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>References — Madeira Startup Retreat · Samuel Caires</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --dark:     #0D0C1A;
+  --darker:   #07060F;
+  --violet:   #4A3B8C;
+  --purple:   #6B3FA0;
+  --lavender: #7B68CC;
+  --softpurple: #9B89D4;
+  --yellow:   #F5D327;
+  --white:    #FFFFFF;
+  --muted:    #9490B8;
+  --card:     #13112A;
+  --border:   rgba(123,104,204,0.2);
+}
+
+body {
+  background: var(--darker);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+.bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 10% 20%, rgba(74,59,140,0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 80%, rgba(107,63,160,0.15) 0%, transparent 50%),
+    #07060F;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── HEADER ── */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(7,6,15,0.85);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.header-left { display: flex; align-items: center; gap: 16px; }
+
+.msr-badge {
+  width: 42px; height: 42px;
+  border-radius: 8px;
+  background: #CC0000;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 6px; letter-spacing: 0.5px;
+  color: white; text-align: center; line-height: 1.3;
+  flex-shrink: 0;
+}
+
+.header-text h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px; letter-spacing: 4px;
+  color: var(--white);
+  line-height: 1;
+}
+.header-text p {
+  font-size: 11px; letter-spacing: 2px;
+  color: var(--muted); margin-top: 2px;
+}
+
+.header-right {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px; letter-spacing: 3px;
+  color: var(--yellow);
+  text-align: right;
+}
+
+/* ── MAIN ── */
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 50px 24px 0;
+}
+
+.intro-block {
+  margin-bottom: 50px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.intro-block h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 38px; letter-spacing: 3px;
+  color: var(--white);
+  line-height: 1;
+}
+
+.intro-block p {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 560px;
+}
+
+/* ── SECTIONS ── */
+.section {
+  margin-bottom: 44px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.section-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px; letter-spacing: 3px;
+  color: var(--yellow);
+  background: rgba(245,211,39,0.1);
+  border: 1px solid rgba(245,211,39,0.25);
+  border-radius: 20px;
+  padding: 3px 12px;
+  flex-shrink: 0;
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px; letter-spacing: 2px;
+  color: var(--white);
+}
+
+.accent-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--violet), transparent);
+}
+
+/* ── LINK CARDS ── */
+.links-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.link-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+
+.link-card:hover {
+  border-color: var(--lavender);
+  background: rgba(74,59,140,0.2);
+  transform: translateX(4px);
+}
+
+.link-icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.link-content { flex: 1; min-width: 0; }
+
+.link-label {
+  font-size: 13px; font-weight: 700;
+  color: var(--softpurple);
+  letter-spacing: 0.5px;
+  margin-bottom: 3px;
+}
+
+.link-url {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.link-arrow {
+  font-size: 16px;
+  color: var(--border);
+  margin-top: 4px;
+  flex-shrink: 0;
+  transition: color 0.2s;
+}
+
+.link-card:hover .link-arrow { color: var(--lavender); }
+
+/* Icon colors per section */
+.icon-ai    { background: rgba(74,59,140,0.4); }
+.icon-ppp   { background: rgba(107,63,160,0.4); }
+.icon-cult  { background: rgba(45,107,181,0.4); }
+.icon-eu    { background: rgba(123,104,204,0.3); }
+
+/* ── FOOTER ── */
+footer {
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: 40px 24px;
+  border-top: 1px solid var(--border);
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+footer p {
+  font-size: 12px; letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.yellow-dot { color: var(--yellow); }
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<header>
+  <div class="header-left">
+    <div class="msr-badge">MADEIRA<br>STARTUP<br>RETREAT</div>
+    <div class="header-text">
+      <h1>References</h1>
+      <p>SAMUEL CAIRES · LOCAL HOST · 7TH EDITION</p>
+    </div>
+  </div>
+  <div class="header-right">IR &amp; EUROPEAN<br>STUDIES</div>
+</header>
+
+<main>
+
+  <div class="intro-block">
+    <h2>Bibliography &amp; Sources</h2>
+    <p>All references cited across the four topics covered in this session. Click any link to access the original source.</p>
+  </div>
+
+  <!-- SECTION 1: AI ACT -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-title">The EU AI Act</div>
+      <div class="accent-line"></div>
+    </div>
+    <div class="links-group">
+
+      <a class="link-card" href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" target="_blank" rel="noopener">
+        <div class="link-icon icon-ai">🇪🇺</div>
+        <div class="link-content">
+          <div class="link-label">EU Digital Strategy — Regulatory Framework for AI</div>
+          <span class="link-url">digital-strategy.ec.europa.eu</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+      <a class="link-card" href="https://artificialintelligenceact.eu/high-level-summary/" target="_blank" rel="noopener">
+        <div class="link-icon icon-ai">📋</div>
+        <div class="link-content">
+          <div class="link-label">High-Level Summary of the AI Act</div>
+          <span class="link-url">artificialintelligenceact.eu</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+      <a class="link-card" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng" target="_blank" rel="noopener">
+        <div class="link-icon icon-ai">📄</div>
+        <div class="link-content">
+          <div class="link-label">Full EU AI Act Document — Regulation (EU) 2024/1689</div>
+          <span class="link-url">eur-lex.europa.eu</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+      <a class="link-card" href="https://www.omniaretail.com/blog/ai-dynamic-pricing-software-the-complete-guide-to-ai-pricing-software-for-retail-dtc" target="_blank" rel="noopener">
+        <div class="link-icon icon-ai">💡</div>
+        <div class="link-content">
+          <div class="link-label">AI Dynamic Pricing — Complete Guide (Omnia Retail)</div>
+          <span class="link-url">omniaretail.com</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+      <a class="link-card" href="https://www.tandfonline.com/doi/epdf/10.1080/15140326.2025.2466140?needAccess=true" target="_blank" rel="noopener">
+        <div class="link-icon icon-ai">🎓</div>
+        <div class="link-content">
+          <div class="link-label">AI Dynamic Pricing — Academic Paper (Taylor & Francis)</div>
+          <span class="link-url">tandfonline.com</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+      <a class="link-card" href="https://www.youtube.com/watch?v=osxr7xSxsGo" target="_blank" rel="noopener">
+        <div class="link-icon icon-ai">▶️</div>
+        <div class="link-content">
+          <div class="link-label">AI Dynamic Pricing in Real Life — Video</div>
+          <span class="link-url">youtube.com</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+      <a class="link-card" href="https://economictimes.indiatimes.com/news/new-updates/low-phone-battery-higher-uber-fares-delhi-entrepreneurs-shocking-discovery-sparks-debate-over-fare-manipulation/articleshow/117387009.cms?from=mdr" target="_blank" rel="noopener">
+        <div class="link-icon icon-ai">🔋</div>
+        <div class="link-content">
+          <div class="link-label">The Uber Battery Case — Economic Times</div>
+          <span class="link-url">economictimes.indiatimes.com</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+      <a class="link-card" href="https://www.morganlewis.com/pubs/2025/10/algorithmic-pricing-emerges-as-enforcement-priority-for-eu-and-uk-antitrust-regulators" target="_blank" rel="noopener">
+        <div class="link-icon icon-ai">⚖️</div>
+        <div class="link-content">
+          <div class="link-label">Algorithmic Pricing — EU &amp; UK Antitrust Enforcement (Morgan Lewis)</div>
+          <span class="link-url">morganlewis.com</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+      <a class="link-card" href="https://www.cambridge.org/core/journals/european-journal-of-risk-regulation/article/risky-business-corporate-risk-management-obligations-in-sustainability-due-diligence-and-digital-platform-regulation/00C87A48A45BE963BDB7852B42A38FB9" target="_blank" rel="noopener">
+        <div class="link-icon icon-ai">🎓</div>
+        <div class="link-content">
+          <div class="link-label">Risky Business — Digital Platform Regulation (Cambridge)</div>
+          <span class="link-url">cambridge.org</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- SECTION 2: PPP -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-title">Purchasing Power Parity</div>
+      <div class="accent-line"></div>
+    </div>
+    <div class="links-group">
+
+      <a class="link-card" href="https://www.oecd.org/en/data/indicators/purchasing-power-parities-ppp.html" target="_blank" rel="noopener">
+        <div class="link-icon icon-ppp">📊</div>
+        <div class="link-content">
+          <div class="link-label">Purchasing Power Parities — OECD Data</div>
+          <span class="link-url">oecd.org</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+      <a class="link-card" href="https://scalemath.com/blog/parity-pricing/" target="_blank" rel="noopener">
+        <div class="link-icon icon-ppp">💰</div>
+        <div class="link-content">
+          <div class="link-label">Parity Pricing for Startups — ScaleMath</div>
+          <span class="link-url">scalemath.com</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+      <a class="link-card" href="https://www.paritydeals.com/ppp-calculator/" target="_blank" rel="noopener">
+        <div class="link-icon icon-ppp">🧮</div>
+        <div class="link-content">
+          <div class="link-label">PPP Calculator Tool — ParityDeals</div>
+          <span class="link-url">paritydeals.com</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- SECTION 3: CULTURE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div class="section-title">Cycles &amp; Culture</div>
+      <div class="accent-line"></div>
+    </div>
+    <div class="links-group">
+
+      <a class="link-card" href="https://www.theseus.fi/bitstream/handle/10024/805948/z%C3%BCchner_ann-kristin.pdf?sequence=2&isAllowed=y" target="_blank" rel="noopener">
+        <div class="link-icon icon-cult">🌍</div>
+        <div class="link-content">
+          <div class="link-label">Cultural Patterns in Tourism — Case Studies (Theseus)</div>
+          <span class="link-url">theseus.fi</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+      <a class="link-card" href="https://books.google.pt/books?hl=pt-PT&lr=&id=U4QpDwAAQBAJ&oi=fnd&pg=PA87&dq=cultural+nationalities+differences+in+consumerism+in+tourism&ots=PdJitZ_Ys-&sig=ipgp1CZ_CArKubfvHKbdwRiErE4&redir_esc=y#v=onepage&q=cultural%20nationalities%20differences%20in%20consumerism%20in%20tourism&f=false" target="_blank" rel="noopener">
+        <div class="link-icon icon-cult">📚</div>
+        <div class="link-content">
+          <div class="link-label">Cultural &amp; National Differences in Tourism Consumerism — Book</div>
+          <span class="link-url">books.google.pt</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+      <a class="link-card" href="https://www.witpress.com/Secure/elibrary/papers/RAV11/RAV11052FU1.pdf" target="_blank" rel="noopener">
+        <div class="link-icon icon-cult">🎓</div>
+        <div class="link-content">
+          <div class="link-label">Cultural Differences in Tourism Behaviour — WIT Press</div>
+          <span class="link-url">witpress.com</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- SECTION 4: EU FUNDING -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-title">EU Funding Ecosystem</div>
+      <div class="accent-line"></div>
+    </div>
+    <div class="links-group">
+
+      <a class="link-card" href="https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe_en" target="_blank" rel="noopener">
+        <div class="link-icon icon-eu">🔬</div>
+        <div class="link-content">
+          <div class="link-label">Horizon Europe — Funding Programmes &amp; Open Calls</div>
+          <span class="link-url">research-and-innovation.ec.europa.eu</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+      <a class="link-card" href="https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en" target="_blank" rel="noopener">
+        <div class="link-icon icon-eu">🚀</div>
+        <div class="link-content">
+          <div class="link-label">EIC Accelerator Programme</div>
+          <span class="link-url">eic.ec.europa.eu</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+      <a class="link-card" href="https://cinea.ec.europa.eu/programmes/life_en" target="_blank" rel="noopener">
+        <div class="link-icon icon-eu">🌿</div>
+        <div class="link-content">
+          <div class="link-label">LIFE Programme — CINEA</div>
+          <span class="link-url">cinea.ec.europa.eu</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+      <a class="link-card" href="https://cinea.ec.europa.eu/life-calls-proposals-2026_en" target="_blank" rel="noopener">
+        <div class="link-icon icon-eu">📅</div>
+        <div class="link-content">
+          <div class="link-label">LIFE Programme — Open Calls 2026</div>
+          <span class="link-url">cinea.ec.europa.eu</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+      <a class="link-card" href="https://europa.eu/youreurope/business/running-business/start-ups/starting-business/index_en.htm" target="_blank" rel="noopener">
+        <div class="link-icon icon-eu">🇪🇺</div>
+        <div class="link-content">
+          <div class="link-label">EU Startup Support — Your Europe Portal</div>
+          <span class="link-url">europa.eu</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+      <a class="link-card" href="https://www.iapmei.pt/Paginas/StartUP-Visa-pt.aspx" target="_blank" rel="noopener">
+        <div class="link-icon icon-eu">🛂</div>
+        <div class="link-content">
+          <div class="link-label">Startup Visa Portugal — IAPMEI</div>
+          <span class="link-url">iapmei.pt</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+      <a class="link-card" href="https://portugal2030.pt/en/portugal-2030/o-portugal-2030-em-3-minutos/" target="_blank" rel="noopener">
+        <div class="link-icon icon-eu">🇵🇹</div>
+        <div class="link-content">
+          <div class="link-label">Portugal 2030 — Overview</div>
+          <span class="link-url">portugal2030.pt</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+      <a class="link-card" href="https://www.pt2030.org/portugal-2030-who-can-apply" target="_blank" rel="noopener">
+        <div class="link-icon icon-eu">✅</div>
+        <div class="link-content">
+          <div class="link-label">Portugal 2030 — Who Can Apply</div>
+          <span class="link-url">pt2030.org</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+      <a class="link-card" href="https://www2.gov.pt/en/cidadaos-europeus-viajar-viver-e-fazer-negocios-em-portugal/apoios-para-empresas-em-portugal/programas-financeiros-e-iniciativas-para-empresarios" target="_blank" rel="noopener">
+        <div class="link-icon icon-eu">💼</div>
+        <div class="link-content">
+          <div class="link-label">Financial Programs for Entrepreneurs in Portugal — Gov.pt</div>
+          <span class="link-url">gov.pt</span>
+        </div>
+        <div class="link-arrow">↗</div>
+      </a>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>Madeira Startup Retreat <span class="yellow-dot">·</span> 7th Edition <span class="yellow-dot">·</span> Samuel Caires</p>
+</footer>
+
+</body>
+</html>
